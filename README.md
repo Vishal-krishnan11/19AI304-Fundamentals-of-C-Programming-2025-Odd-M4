@@ -41,7 +41,34 @@
 ### Step 14: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void validateDate(void) {
+    int day, month, year, days;
+    if (scanf("%d/%d/%d", &day, &month, &year) != 3) {
+        printf("Invalid date\n");
+        return;
+    }
+    if (year < 1 || month < 1 || month > 12) {
+        printf("Invalid date\n");
+        return;
+    }
+    int monthDays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int leap = year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+    days = monthDays[month - 1] + (month == 2 && leap);
+    printf(day >= 1 && day <= days ? "Valid date\n" : "Invalid date\n");
+}
+
+int main(void) {
+    validateDate();
+    return 0;
+}
+```
 # Output:
+```text
+Valid date
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +116,24 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int max(int a, int b) { return a > b ? a : b; }
+int min(int a, int b) { return a < b ? a : b; }
+
+int main(void) {
+    int num1, num2;
+    if (scanf("%d %d", &num1, &num2) != 2) return 1;
+    printf("Maximum: %d\nMinimum: %d\n", max(num1, num2), min(num1, num2));
+    return 0;
+}
+```
 # Output:
+```text
+Maximum: 9
+Minimum: 3
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +181,24 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+```c
+#include <stdio.h>
+
+float celtof(float c) { return c * 9.0f / 5.0f + 32.0f; }
+float ftocel(float f) { return (f - 32.0f) * 5.0f / 9.0f; }
+
+int main(void) {
+    float c, f;
+    if (scanf("%f %f", &c, &f) != 2) return 1;
+    printf("Fahrenheit: %.2f\nCelsius: %.2f\n", celtof(c), ftocel(f));
+    return 0;
+}
+```
 # Output:
+```text
+Fahrenheit: 32.00
+Celsius: 100.00
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +246,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+#define R 4
+#define C 4
+
+void spiralPrint(int a[R][C]) {
+    int top = 0, bottom = R - 1, left = 0, right = C - 1;
+    while (top <= bottom && left <= right) {
+        for (int j = left; j <= right; j++) printf("%d ", a[top][j]);
+        top++;
+        for (int i = top; i <= bottom; i++) printf("%d ", a[i][right]);
+        right--;
+        if (top <= bottom) {
+            for (int j = right; j >= left; j--) printf("%d ", a[bottom][j]);
+            bottom--;
+        }
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) printf("%d ", a[i][left]);
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int a[R][C];
+    for (int i = 0; i < R; i++)
+        for (int j = 0; j < C; j++)
+            if (scanf("%d", &a[i][j]) != 1) return 1;
+    spiralPrint(a);
+    return 0;
+}
+```
 # Output:
+```text
+1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10 
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +317,31 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[]) {
+    size_t n = strlen(str);
+    for (size_t i = 0; i < n; i++) {
+        if (i == 0 || i == n - 1 || str[i - 1] == ' ' || str[i + 1] == ' ')
+            str[i] = (char)toupper((unsigned char)str[i]);
+    }
+}
+
+int main(void) {
+    char str[100];
+    if (!fgets(str, sizeof str, stdin)) return 1;
+    str[strcspn(str, "\n")] = '\0';
+    convertFirstCLastC(str);
+    printf("%s\n", str);
+    return 0;
+}
+```
 # Output:
+```text
+HellO WorlD
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
